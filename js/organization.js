@@ -114,5 +114,90 @@
     });
     expandButton.textContent = allExpanded ? "Collapse all" : "Expand all";
   });
+  async function setupCommanderAppointments() {
+    const panel = document.querySelector("#unit-appointments");
+    if (!panel || !supabase || !window.blocFSupabaseReady) return;
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (authError || !authData?.user) return;
+
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles").select("role").eq("id", authData.user.id).maybeSingle();
+    if (profileError || profile?.role !== "chief_of_staff") return;
+
+    panel.hidden = false;
+    const unitSelect = document.querySelector("#appointment-unit");
+    const personnelSelect = document.querySelector("#appointment-personnel");
+    const currentCommander = document.querySelector("#current-commander");
+    const appointButton = document.querySelector("#appoint-commander");
+    const message = document.querySelector("#appointment-message");
+
+    const [unitsResult, personnelResult] = await Promise.all([
+      supabase.from("units").select("id,unit_name,unit_code,commander_personnel_id")
+        .eq("status", "active").order("unit_name", { ascending: true }),
+      supabase.from("personnel").select("id,full_name,service_number,rank_code")
+        .eq("service_status", "active").order("full_name", { ascending: true })
+    ]);
+    if (unitsResult.error || personnelResult.error) {
+      message.textContent = `Could not load appointment data: ${(unitsResult.error || personnelResult.error).message}`;
+      message.classList.add("error");
+      return;
+    }
+
+    const units = unitsResult.data || [];
+    const personnel = personnelResult.data || [];
+    unitSelect.replaceChildren(new Option("Select a unit", ""));
+    units.forEach(unit => unitSelect.add(new Option(`${unit.unit_name} (${unit.unit_code})`, unit.id)));
+    personnelSelect.replaceChildren(new Option("Select personnel", ""));
+    personnel.forEach(member => personnelSelect.add(new Option(
+      `${member.full_name} — ${member.rank_code} — ${member.service_number}`, member.id
+    )));
+
+    function showCurrentCommander() {
+      const unit = units.find(item => item.id === unitSelect.value);
+      if (!unit) {
+        currentCommander.textContent = "Select a unit to view its current commander.";
+        return;
+      }
+      const commander = personnel.find(item => item.id === unit.commander_personnel_id);
+      currentCommander.textContent = commander
+        ? `Currently appointed: ${commander.full_name} (${commander.rank_code})`
+        : "Currently appointed: No commander assigned.";
+      const selected = personnel.find(item => item.id === unit.commander_personnel_id);
+      personnelSelect.value = selected ? selected.id : "";
+    }
+    unitSelect.addEventListener("change", showCurrentCommander);
+
+    appointButton.addEventListener("click", async () => {
+      message.classList.remove("error");
+      message.textContent = "";
+      const unitId = unitSelect.value;
+      const personnelId = personnelSelect.value;
+      if (!unitId || !personnelId) {
+        message.textContent = "Select both a unit and a personnel member.";
+        message.classList.add("error");
+        return;
+      }
+      appointButton.disabled = true;
+      appointButton.textContent = "Saving appointment…";
+      const { error } = await supabase.rpc("appoint_unit_commander", {
+        target_unit_id: unitId,
+        target_personnel_id: personnelId
+      });
+      if (error) {
+        message.textContent = `Appointment failed: ${error.message}`;
+        message.classList.add("error");
+      } else {
+        const chosen = personnel.find(item => item.id === personnelId);
+        const unit = units.find(item => item.id === unitId);
+        if (unit) unit.commander_personnel_id = personnelId;
+        currentCommander.textContent = `Currently appointed: ${chosen.full_name} (${chosen.rank_code})`;
+        message.textContent = `Commander successfully appointed to ${unit.unit_name}.`;
+      }
+      appointButton.disabled = false;
+      appointButton.textContent = "Save commander appointment";
+    });
+  }
+
   loadOrganization();
+  setupCommanderAppointments().catch(error => console.error("Commander appointment setup failed:", error));
 })();

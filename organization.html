@@ -34,7 +34,20 @@
     </div>
     <p class="org-disclaimer">This is a fictional organizational directory. It does not represent real-world military command authority.</p>
   </div></section>
-  <section class="section org-functions"><div class="container"><div class="section-heading"><div><p class="section-kicker">02 / ORGANIZATIONAL FUNCTIONS</p><h2>Roles & <em>responsibilities</em></h2></div></div>
+  <section class="section org-appointments" id="unit-appointments" hidden><div class="container">
+    <div class="section-heading"><div><p class="section-kicker">02 / COMMAND ADMINISTRATION</p><h2>Unit commander <em>appointments</em></h2></div><p class="heading-aside">Chief of Staff appointment authority for all active BLOC F units.</p></div>
+    <div class="org-appointment-panel">
+      <p class="org-appointment-note">Select an active unit and an active personnel record. Appointments are saved securely in the BLOC F database.</p>
+      <label for="appointment-unit">Organizational unit</label>
+      <select id="appointment-unit"><option value="">Loading units…</option></select>
+      <div class="org-current-commander" id="current-commander" aria-live="polite">Select a unit to view its current commander.</div>
+      <label for="appointment-personnel">Appoint personnel</label>
+      <select id="appointment-personnel"><option value="">Loading personnel…</option></select>
+      <button type="button" class="button button-gold" id="appoint-commander">Save commander appointment</button>
+      <p class="org-appointment-message" id="appointment-message" role="status" aria-live="polite"></p>
+    </div>
+  </div></section>
+  <section class="section org-functions"><div class="container"><div class="section-heading"><div><p class="section-kicker">03 / ORGANIZATIONAL FUNCTIONS</p><h2>Roles & <em>responsibilities</em></h2></div></div>
     <div class="role-grid">
       <article class="role-card"><span>01</span><h3>Chief of Staff</h3><p>Provides senior direction, approves organizational policy and oversees the overall administration of the organization.</p></article>
       <article class="role-card"><span>02</span><h3>Vice Chief of Staff</h3><p>Supports the Chief of Staff, coordinates delegated responsibilities and maintains continuity when required.</p></article>

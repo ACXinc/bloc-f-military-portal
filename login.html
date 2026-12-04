@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a"><title>Personnel Login | BLOC F</title>
+  <link rel="icon" href="assets/bloc-f-crest.svg" type="image/svg+xml"><link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/personnel.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script><script src="js/supabase-client.js"></script><script src="js/auth.js" defer></script>
+</head>
+<body class="auth-page">
+  <div class="auth-top"><a class="brand" href="index.html"><img src="assets/bloc-f-crest.svg" alt="" class="brand-crest"><span class="brand-copy"><strong>BLOC F</strong><small>MILITARY ORGANIZATION</small></span></a><a href="index.html" class="back-link">← Back to public website</a></div>
+  <main class="auth-main">
+    <section class="auth-card">
+      <div class="auth-emblem"><img src="assets/bloc-f-crest.svg" alt="BLOC F crest"></div>
+      <p class="section-kicker">SECURE PERSONNEL ACCESS</p>
+      <h1>Sign in to your <em>account</em></h1>
+      <p class="auth-intro">Authorized personnel only. Sign in using the account credentials issued by your organization administrator.</p>
+      <form id="login-form" class="auth-form">
+        <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" placeholder="name@example.com" required>
+        <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <button class="button button-gold" type="submit">Sign in securely <span>→</span></button>
+      </form>
+      <div id="login-message" class="form-message" role="alert" hidden></div>
+      <p class="auth-footnote"><span class="lock-symbol">▣</span> Protected access · Accounts are issued by authorized administrators</p>
+    </section>
+  </main>
+  <footer class="auth-footer">© <span id="current-year">2026</span> BLOC F Military Organization · Bloc F Nation</footer>
+</body></html>

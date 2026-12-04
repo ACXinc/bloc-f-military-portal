@@ -4,7 +4,7 @@ A responsive, government-inspired public website for the fictional BLOC F Milita
 
 ## Current version
 
-This is the **public homepage foundation**. It includes:
+This is **Phase 3** of the BLOC F portal. It includes:
 - Responsive homepage and navigation
 - Organization overview and principles
 - Leadership placeholder
@@ -12,8 +12,10 @@ This is the **public homepage foundation**. It includes:
 - News and announcements preview
 - Contact section
 - Original SVG crest
+- Dedicated leadership directory page (`leadership.html`)
+- Dedicated organization and role structure page (`organization.html`)
 
-The login link currently points to `login.html`, and the organization/news links point to pages that will be added in later development steps.
+The project includes a Supabase-backed login and personnel management starter, plus the public homepage, leadership directory, and organization structure pages.
 
 ## Run locally
 
@@ -33,13 +35,27 @@ No build tools are required.
 6. After GitHub finishes deployment, the site will be available at:
    `https://YOUR-USERNAME.github.io/bloc-f-military-portal/`
 
-## Planned next steps
+## Supabase connection (configured)
 
-1. Add the News, Organization, Contact and Login pages.
-2. Connect Supabase for authentication and database services.
-3. Implement role-based access control for Chief of Staff, Vice Chief of Staff, High Command, Command, Staff and Personnel.
-4. Add personnel records, rank history, promotion workflows and the admin dashboard.
+The browser configuration in `js/supabase-config.js` is prefilled with the BLOC F Supabase Project URL and publishable key supplied for this project. The publishable key is intended for browser use; database access must still be protected by the Row Level Security (RLS) policies in `supabase/schema.sql`.
+
+Before using the portal, confirm that you have run `supabase/schema.sql` in the Supabase SQL Editor, configured the Supabase Authentication Site URL and Redirect URLs for your deployed GitHub Pages address, and created authorized user accounts. Do not commit a service-role key, secret API key, database password, or real sensitive personnel data.
+
+### Deploy updates
+
+Upload the contents of this updated project folder to the root of your existing GitHub repository and allow GitHub Pages to redeploy. The live site does not update just because the local files changed.
 
 ## Security note
 
-GitHub Pages only hosts static files. Never put passwords, private API keys, service-role keys or sensitive personnel information in this repository or browser-side JavaScript. Authentication and access control must be enforced by a backend such as Supabase with appropriate Row Level Security policies. This initial version contains no real authentication or private personnel database.
+GitHub Pages only hosts static files. Never put passwords, secret API keys, service-role keys or sensitive personnel information in this repository or browser-side JavaScript. The Supabase publishable key is designed for browser use; RLS policies are essential. Authentication and access control must be enforced by a backend such as Supabase with appropriate Row Level Security policies. This initial version contains no real authentication or private personnel database.
+
+
+## U.S. Army rank catalogue (Phase 3)
+
+The personnel register now uses the **U.S. Army** rank structure, with 29 selectable entries across commissioned officers, warrant officers, and enlisted personnel. Each rank displays its abbreviation and pay grade. Promotion ordering runs from senior to junior so the promotion workflow only accepts advancement to a higher rank.
+
+The catalogue includes both E-4 specialties (Specialist and Corporal), both E-8 positions (Master Sergeant and First Sergeant), the E-9 senior enlisted positions (Sergeant Major, Command Sergeant Major, and Sergeant Major of the Army), W-1 through W-5, O-1 through O-10, and the special wartime grade General of the Army. General of the Army and Sergeant Major of the Army are special senior appointments, not routine promotion targets.
+
+**Database update:** run the updated `supabase/schema.sql` in the Supabase SQL Editor before using the new rank list. The script replaces the old rank catalogue. If you have already created personnel or promotion records that reference the old Tunisian rank codes, PostgreSQL will block the catalogue deletion rather than silently changing those records; update those records to appropriate U.S. Army ranks first, then rerun the script.
+
+Official reference: [U.S. Army Ranks](https://www.army.mil/ranks/).

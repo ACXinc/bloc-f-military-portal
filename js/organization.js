@@ -69,6 +69,7 @@
     }
     const { data, error } = await supabase.from("units")
       .select("id,unit_code,unit_name,unit_type,parent_unit_id,description,status")
+      .eq("status", "active")
       .order("unit_name", { ascending: true });
     if (error) {
       host.textContent = `Could not load the organization: ${error.message}`;

@@ -198,6 +198,121 @@
     });
   }
 
+
+  async function setupLeadershipAppointments() {
+    const panel = document.querySelector("#leadership-appointments");
+    if (!panel || !supabase || !window.blocFSupabaseReady) return;
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (authError || !authData?.user) return;
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles").select("role").eq("id", authData.user.id).maybeSingle();
+    if (profileError || profile?.role !== "chief_of_staff") return;
+
+    panel.hidden = false;
+    const positionSelect = document.querySelector("#leadership-position");
+    const customWrap = document.querySelector("#custom-position-wrap");
+    const customTitle = document.querySelector("#custom-position-title");
+    const unitSelect = document.querySelector("#leadership-unit");
+    const personnelSelect = document.querySelector("#leadership-personnel");
+    const notes = document.querySelector("#leadership-notes");
+    const saveButton = document.querySelector("#save-leadership-appointment");
+    const message = document.querySelector("#leadership-appointment-message");
+    const list = document.querySelector("#leadership-appointment-list");
+
+    const [unitsResult, personnelResult] = await Promise.all([
+      supabase.from("units").select("id,unit_name,unit_code").eq("status", "active").order("unit_name"),
+      supabase.from("personnel").select("id,full_name,service_number,rank_code").eq("service_status", "active").order("full_name")
+    ]);
+    if (unitsResult.error || personnelResult.error) {
+      message.textContent = `Could not load appointment options: ${(unitsResult.error || personnelResult.error).message}`;
+      message.classList.add("error");
+      return;
+    }
+    const units = unitsResult.data || [];
+    const personnel = personnelResult.data || [];
+    units.forEach(unit => unitSelect.add(new Option(`${unit.unit_name} (${unit.unit_code})`, unit.id)));
+    personnelSelect.replaceChildren(new Option("Select personnel", ""));
+    personnel.forEach(person => personnelSelect.add(new Option(`${person.full_name} — ${person.rank_code} — ${person.service_number}`, person.id)));
+
+    positionSelect.addEventListener("change", () => {
+      customWrap.hidden = !positionSelect.value.startsWith("CUSTOM_POSITION|");
+    });
+
+    async function refreshAppointments() {
+      list.textContent = "Loading appointments…";
+      const { data, error } = await supabase.from("leadership_appointments")
+        .select("id,position_code,position_title,appointment_date,notes,personnel(full_name,rank_code,service_number),units(unit_name,unit_code)")
+        .eq("status", "active").order("position_title", { ascending: true });
+      if (error) {
+        list.textContent = `Could not load appointments: ${error.message}`;
+        return;
+      }
+      if (!data?.length) {
+        list.textContent = "No leadership or staff appointments have been recorded yet.";
+        return;
+      }
+      const table = document.createElement("div");
+      table.className = "org-appointment-records";
+      data.forEach(record => {
+        const card = document.createElement("article");
+        card.className = "org-appointment-record";
+        const heading = document.createElement("strong");
+        heading.textContent = record.position_title;
+        const holder = document.createElement("span");
+        const person = record.personnel;
+        holder.textContent = person ? `${person.full_name} — ${person.rank_code} (${person.service_number})` : "Personnel record unavailable";
+        const unit = document.createElement("small");
+        unit.textContent = record.units ? `${record.units.unit_name} (${record.units.unit_code})` : "Headquarters-wide";
+        const date = document.createElement("small");
+        date.textContent = `Appointed: ${record.appointment_date}`;
+        card.append(heading, holder, unit, date);
+        if (record.notes) {
+          const note = document.createElement("small");
+          note.textContent = `Notes: ${record.notes}`;
+          card.append(note);
+        }
+        table.append(card);
+      });
+      list.replaceChildren(table);
+    }
+
+    saveButton.addEventListener("click", async () => {
+      message.classList.remove("error");
+      message.textContent = "";
+      const selectedPosition = positionSelect.value.split("|");
+      const positionCode = selectedPosition[0];
+      let positionTitle = selectedPosition[1];
+      if (positionCode === "CUSTOM_POSITION") positionTitle = customTitle.value.trim();
+      if (!positionTitle || !personnelSelect.value) {
+        message.textContent = "Enter a position title and select personnel.";
+        message.classList.add("error");
+        return;
+      }
+      saveButton.disabled = true;
+      saveButton.textContent = "Saving appointment…";
+      const { error } = await supabase.rpc("appoint_leadership_position", {
+        target_position_code: positionCode === "CUSTOM_POSITION" ? `CUSTOM_${positionTitle.toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "")}` : positionCode,
+        target_position_title: positionTitle,
+        target_personnel_id: personnelSelect.value,
+        target_unit_id: unitSelect.value || null,
+        appointment_notes: notes.value.trim() || null
+      });
+      if (error) {
+        message.textContent = `Appointment failed: ${error.message}`;
+        message.classList.add("error");
+      } else {
+        message.textContent = `${positionTitle} successfully appointed.`;
+        customTitle.value = "";
+        notes.value = "";
+        await refreshAppointments();
+      }
+      saveButton.disabled = false;
+      saveButton.textContent = "Save leadership appointment";
+    });
+    await refreshAppointments();
+  }
+
   loadOrganization();
   setupCommanderAppointments().catch(error => console.error("Commander appointment setup failed:", error));
+  setupLeadershipAppointments().catch(error => console.error("Leadership appointment setup failed:", error));
 })();

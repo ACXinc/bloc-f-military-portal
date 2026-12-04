@@ -15,3 +15,7 @@
 .org-appointment-message{font-size:12px;margin:0;min-height:18px;color:#456b49}
 .org-appointment-message.error{color:#9b3d32}
 @media(max-width:600px){.org-appointment-panel{padding:17px}}
+
+/* Leadership and staff appointment records */
+.org-appointment-panel input,.org-appointment-panel textarea{width:100%;padding:12px 13px;border:1px solid #cbd1d5;background:#fff;color:var(--navy);font:13px var(--sans);}
+.org-appointment-list-wrap{margin-top:18px;border-top:1px solid #d8d8d2;padding-top:16px}.org-appointment-list-wrap h3{font:20px var(--serif);color:var(--navy);margin:0 0 12px}.org-appointment-records{display:grid;gap:10px}.org-appointment-record{display:grid;gap:5px;padding:13px 15px;background:#fff;border:1px solid #e0e3e5}.org-appointment-record strong{font:16px var(--serif);color:var(--navy)}.org-appointment-record span{font-size:12px;color:#35465a}.org-appointment-record small{font-size:10px;color:#75808d}

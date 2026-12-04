@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chief of Staff Bureau | BLOC F</title>
+<link rel="icon" href="assets/bloc-f-crest.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/bureau.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script><script src="js/supabase-client.js"></script>
+<script src="js/auth.js" defer></script><script src="js/bureau.js" defer></script>
+</head>
+<body class="portal-page bureau-page">
+<div class="portal-topbar"><div class="container portal-topbar-inner"><span><span class="status-dot"></span> BLOC F NATION / HEADQUARTERS BUREAU</span><span>RESTRICTED ADMINISTRATION</span></div></div>
+<header class="portal-header"><div class="container portal-header-inner">
+<a class="brand" href="index.html"><img src="assets/bloc-f-crest.svg" class="brand-crest" alt=""><span class="brand-copy"><strong>BLOC F</strong><small>CHIEF OF STAFF BUREAU</small></span></a>
+<div class="portal-user"><div><strong id="current-user">Loading account…</strong><small id="current-role">AUTHENTICATING</small></div><a class="button button-outline" href="profile.html">My profile</a><button data-logout class="logout-button">Sign out ↗</button></div>
+</div></header>
+<main class="container bureau-main">
+<div class="bureau-hero"><div><p class="section-kicker">HEADQUARTERS / CENTRAL ADMINISTRATION</p><h1>Chief of Staff <em>Bureau</em></h1><p>Personnel administration, command appointments, promotions and decorations.</p></div><img src="assets/bloc-f-crest.svg" alt="BLOC F eagle crest"></div>
+<div id="bureau-status" class="form-message info" role="status">Verifying Chief of Staff access…</div>
+<nav class="bureau-nav"><a href="#personnel">Personnel & recruitment</a><a href="#appointments">Appointments</a><a href="#promotions">Promotions</a><a href="#medals">Medal awards</a></nav>
+<section class="bureau-section" id="personnel"><div class="bureau-heading"><div><span class="section-kicker">01 / PERSONNEL</span><h2>Recruitment & personnel</h2></div></div>
+<form id="recruit-form" class="bureau-form">
+<label>Service number<input name="service_number" required placeholder="BF-0002"></label>
+<label>Full name<input name="full_name" required placeholder="Full name"></label>
+<label>Rank<select name="rank_code" id="recruit-rank" required></select></label>
+<label>Organizational unit<select name="unit_id" id="recruit-unit"><option value="">Select unit</option></select></label>
+<label>Legacy unit name<input name="unit" placeholder="Unit name (optional)"></label>
+<label>Position<input name="position" placeholder="Current position"></label>
+<label>Enlistment date<input type="date" name="enlistment_date"></label>
+<button class="button button-gold" type="submit">Register personnel</button>
+</form>
+<div class="table-scroll"><table class="personnel-table"><thead><tr><th>NAME</th><th>SERVICE NO.</th><th>RANK</th><th>UNIT</th><th>STATUS</th></tr></thead><tbody id="bureau-personnel-rows"><tr><td colspan="5">Loading personnel…</td></tr></tbody></table></div>
+</section>
+<section class="bureau-section" id="appointments"><div class="bureau-heading"><div><span class="section-kicker">02 / COMMAND</span><h2>Appointments</h2></div></div>
+<div class="bureau-columns">
+<form id="leadership-form" class="bureau-form">
+<h3>Headquarters / staff appointment</h3>
+<label>Position title<input name="position_title" required placeholder="e.g. Vice Chief of Staff"></label>
+<label>Position code<input name="position_code" required placeholder="e.g. VICE_CHIEF_OF_STAFF"></label>
+<label>Personnel<select name="personnel_id" class="personnel-select" required></select></label>
+<label>Organizational unit<select name="unit_id" class="unit-select"><option value="">Headquarters-wide</option></select></label>
+<label>Notes<textarea name="appointment_notes" rows="2"></textarea></label>
+<button class="button button-gold" type="submit">Save appointment</button>
+</form>
+<form id="commander-form" class="bureau-form">
+<h3>Unit / division / battalion commander</h3>
+<label>Formation<select name="unit_id" class="unit-select" required></select></label>
+<label>Commander<select name="personnel_id" class="personnel-select" required></select></label>
+<button class="button button-gold" type="submit">Appoint commander</button>
+</form></div>
+<div class="table-scroll"><table class="personnel-table"><thead><tr><th>POSITION</th><th>PERSONNEL</th><th>FORMATION</th><th>STATUS</th></tr></thead><tbody id="appointment-rows"><tr><td colspan="4">Loading appointments…</td></tr></tbody></table></div>
+</section>
+<section class="bureau-section" id="promotions"><div class="bureau-heading"><div><span class="section-kicker">03 / CAREER</span><h2>Record a promotion</h2></div></div>
+<form id="promotion-form" class="bureau-form">
+<label>Personnel<select name="personnel_id" class="personnel-select" required></select></label>
+<label>New rank<select name="new_rank_code" id="promotion-rank" required></select></label>
+<label>Effective date<input type="date" name="effective_date" required></label>
+<label>Administrative note<textarea name="notes" rows="2"></textarea></label>
+<button class="button button-gold" type="submit">Record promotion</button>
+</form>
+</section>
+<section class="bureau-section" id="medals"><div class="bureau-heading"><div><span class="section-kicker">04 / DECORATIONS</span><h2>Medal awards</h2></div></div>
+<form id="medal-form" class="bureau-form">
+<label>Recipient<select name="personnel_id" class="personnel-select" required></select></label>
+<label>Medal<select name="medal_name" required>
+<option>Misconduct Medal</option><option>Loyality Medal</option><option>Officer Medal</option><option>General Medal</option><option>Honor Medal</option><option>Leadership Medal</option><option>Sun Medal</option><option>Valuabliy Medal</option><option>War Medal</option><option>Chaos Medal</option>
+</select></label>
+<label class="wide">Reason<textarea name="award_reason" rows="3" maxlength="1000" placeholder="Reason for this award"></textarea></label>
+<button class="button button-gold" type="submit">Award medal</button>
+</form>
+</section>
+<p class="bureau-footnote">All actions are validated by Supabase database permissions. Do not store real-world classified or sensitive operational information.</p>
+</main>
+</body></html>

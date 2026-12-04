@@ -59,3 +59,10 @@ The catalogue includes both E-4 specialties (Specialist and Corporal), both E-8 
 **Database update:** run the updated `supabase/schema.sql` in the Supabase SQL Editor before using the new rank list. The script replaces the old rank catalogue. If you have already created personnel or promotion records that reference the old Tunisian rank codes, PostgreSQL will block the catalogue deletion rather than silently changing those records; update those records to appropriate U.S. Army ranks first, then rerun the script.
 
 Official reference: [U.S. Army Ranks](https://www.army.mil/ranks/).
+
+
+## Phase 4 — Live organization directory
+
+The Organization page now loads units from the Supabase `public.units` table. The page uses the public read-only SELECT policy created in the Phase 4 setup. Unit creation, editing, and deletion remain restricted to authorized senior administrators by database RLS.
+
+New files: `js/organization.js` and `css/organization.css`. The page requires the existing Supabase project URL and publishable key in `js/supabase-config.js`.

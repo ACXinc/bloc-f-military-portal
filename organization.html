@@ -6,7 +6,10 @@
   <meta name="theme-color" content="#10243a">
   <title>Organization | BLOC F Military Organization</title>
   <link rel="icon" href="assets/bloc-f-crest.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css"><script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/organization.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script><script src="js/supabase-client.js"></script>
+  <script src="js/main.js" defer></script><script src="js/organization.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -21,23 +24,15 @@
 <main id="main-content">
   <section class="inner-hero"><div class="container"><p class="section-kicker">BLOC F NATION / ORGANIZATION</p><h1>Command & <em>structure</em></h1><p>An overview of the leadership levels and administrative components of the BLOC F Military Organization.</p><div class="breadcrumb"><a href="index.html">Home</a><span>/</span> Organization</div></div></section>
   <section class="section org-page-section"><div class="container">
-    <div class="section-heading"><div><p class="section-kicker">01 / CHAIN OF RESPONSIBILITY</p><h2>Leadership <em>hierarchy</em></h2></div><p class="heading-aside">A proposed administrative framework. Specific appointments and unit names can be added by the organization.</p></div>
-    <div class="org-chart" aria-label="Organizational hierarchy">
-      <div class="org-level"><article class="org-node org-node-chief"><span class="org-node-label">SENIOR LEADERSHIP</span><h3>Chief of Staff</h3><p>Principal organizational leadership</p></article></div>
-      <div class="org-connector"></div>
-      <div class="org-level"><article class="org-node org-node-deputy"><span class="org-node-label">DEPUTY LEADERSHIP</span><h3>Vice Chief of Staff</h3><p>Deputy and continuity of leadership</p></article></div>
-      <div class="org-connector"></div>
-      <div class="org-level org-level-wide">
-        <article class="org-node"><span class="org-node-label">SENIOR OVERSIGHT</span><h3>High Command</h3><p>Strategic oversight and coordination</p></article>
-        <article class="org-node"><span class="org-node-label">UNIT LEADERSHIP</span><h3>Command</h3><p>Direction of assigned commands and units</p></article>
-      </div>
-      <div class="org-connector org-connector-split"></div>
-      <div class="org-level org-level-wide org-level-support">
-        <article class="org-node org-node-support"><span class="org-node-label">ADMINISTRATIVE SUPPORT</span><h3>Staff</h3><p>Planning, records, communications and support functions</p></article>
-        <article class="org-node org-node-support"><span class="org-node-label">ORGANIZATION MEMBERS</span><h3>Personnel</h3><p>Assigned members serving across the organization</p></article>
-      </div>
+    <div class="section-heading"><div><p class="section-kicker">01 / CHAIN OF RESPONSIBILITY</p><h2>Leadership <em>hierarchy</em></h2></div><p class="heading-aside">The current unit structure, retrieved live from the BLOC F organizational database.</p></div>
+    <div class="org-live-toolbar">
+      <div><span class="org-live-indicator"></span><strong>Live organization directory</strong><small>Loaded directly from the BLOC F database</small></div>
+      <button type="button" class="org-expand-button" id="org-expand-all">Expand all</button>
     </div>
-    <p class="org-disclaimer">This diagram describes the portal's proposed administrative role structure. It is not a statement of real-world military command authority.</p>
+    <div id="organization-tree" class="organization-tree" aria-live="polite">
+      <p class="org-loading">Loading organizational structure…</p>
+    </div>
+    <p class="org-disclaimer">This is a fictional organizational directory. It does not represent real-world military command authority.</p>
   </div></section>
   <section class="section org-functions"><div class="container"><div class="section-heading"><div><p class="section-kicker">02 / ORGANIZATIONAL FUNCTIONS</p><h2>Roles & <em>responsibilities</em></h2></div></div>
     <div class="role-grid">

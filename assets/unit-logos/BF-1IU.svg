@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180" role="img" aria-label="INFANTRY black and gold military insignia">
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e5ad"/><stop offset=".5" stop-color="#c99b42"/><stop offset="1" stop-color="#8a6224"/></linearGradient></defs>
+<path d="M80 7 145 30v54c0 42-25 69-65 89C40 153 15 126 15 84V30Z" fill="#080808" stroke="url(#gold)" stroke-width="5"/>
+<path d="M80 17 134 37v46c0 34-20 57-54 75-34-18-54-41-54-75V37Z" fill="none" stroke="#e8c878" stroke-width="1.7"/>
+<path d="M38 39h84" stroke="#b98a35" stroke-width="2"/>
+<path d="m80 24 4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1Z" fill="#dcb65e"/>
+<g fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"><path d="M52 77 108 133M108 77 52 133"/><path d="M46 70l20 4-4-20m52 79-20-4 4 20M114 70l-20 4 4-20M46 140l20-4-4 20"/></g>
+<path d="M43 148h74" stroke="#b98a35" stroke-width="2"/>
+<text x="80" y="164" fill="#f1d58f" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.2" text-anchor="middle">BLOC F</text>
+</svg>

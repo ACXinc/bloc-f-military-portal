@@ -10,6 +10,15 @@
   );
 
   if (window.blocFSupabaseReady) {
-    window.blocFSupabase = window.supabase.createClient(url, key);
+    // Supabase persists the session in browser storage and refreshes it
+    // automatically. It remains active until the user signs out or the
+    // session is otherwise invalidated by Supabase.
+    window.blocFSupabase = window.supabase.createClient(url, key, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    });
   }
 })();

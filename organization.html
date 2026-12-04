@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Command and organizational structure of the BLOC F Military Organization.">
+  <meta name="description" content="The official BLOC F Headquarters command hierarchy.">
   <meta name="theme-color" content="#10243a">
   <title>Organization | BLOC F Military Organization</title>
   <link rel="icon" href="assets/bloc-f-crest.svg" type="image/svg+xml">
@@ -22,69 +22,22 @@
   </nav>
 </div></header>
 <main id="main-content">
-  <section class="inner-hero"><div class="container"><p class="section-kicker">BLOC F NATION / ORGANIZATION</p><h1>Command & <em>structure</em></h1><p>An overview of the leadership levels and administrative components of the BLOC F Military Organization.</p><div class="breadcrumb"><a href="index.html">Home</a><span>/</span> Organization</div></div></section>
+  <section class="inner-hero"><div class="container"><p class="section-kicker">BLOC F NATION / COMMAND DIRECTORY</p><h1>Headquarters <em>organization</em></h1><p>Explore the current command hierarchy from BLOC F Headquarters down to each active battalion.</p><div class="breadcrumb"><a href="index.html">Home</a><span>/</span> Organization</div></div></section>
   <section class="section org-page-section"><div class="container">
-    <div class="section-heading"><div><p class="section-kicker">01 / CHAIN OF RESPONSIBILITY</p><h2>Leadership <em>hierarchy</em></h2></div><p class="heading-aside">The current unit structure, retrieved live from the BLOC F organizational database.</p></div>
-    <div class="org-live-toolbar">
-      <div><span class="org-live-indicator"></span><strong>Live organization directory</strong><small>Loaded directly from the BLOC F database</small></div>
-      <button type="button" class="org-expand-button" id="org-expand-all">Expand all</button>
-    </div>
-    <div id="organization-tree" class="organization-tree" aria-live="polite">
-      <p class="org-loading">Loading organizational structure…</p>
-    </div>
+    <div class="section-heading"><div><p class="section-kicker">01 / COMMAND HIERARCHY</p><h2>Bloc F <em>Headquarters</em></h2></div><p class="heading-aside">Select a formation to reveal its subordinate units and current commander.</p></div>
+    <div id="organization-status" class="org-status" role="status" aria-live="polite">Connecting to the BLOC F command directory…</div>
+    <section class="org-hq-card" aria-labelledby="hq-title">
+      <div class="org-hq-identity">
+        <img src="assets/bloc-f-crest.svg" alt="BLOC F Headquarters crest" class="org-hq-crest">
+        <div><p class="org-eyebrow">BLOC F NATION</p><h2 id="hq-title">BLOC F HEADQUARTERS</h2><p class="org-subtitle">Central Command · Headquarters</p></div>
+      </div>
+      <div class="org-hq-command"><span class="org-command-label">COMMANDED BY</span><strong id="chief-of-staff-name">Loading Chief of Staff…</strong><span id="chief-of-staff-rank">Current Chief of Staff</span></div>
+      <div id="chief-of-staff-warning" class="org-warning" hidden></div>
+    </section>
+    <div class="org-children-heading"><span>HEADQUARTERS FORMATIONS</span><span>SELECT A UNIT TO EXPAND</span></div>
+    <div id="organization-tree" class="organization-tree" aria-live="polite"><p class="org-loading">Loading active units…</p></div>
     <p class="org-disclaimer">This is a fictional organizational directory. It does not represent real-world military command authority.</p>
   </div></section>
-  <section class="section org-appointments" id="unit-appointments" hidden><div class="container">
-    <div class="section-heading"><div><p class="section-kicker">02 / COMMAND ADMINISTRATION</p><h2>Unit commander <em>appointments</em></h2></div><p class="heading-aside">Chief of Staff appointment authority for all active BLOC F units.</p></div>
-    <div class="org-appointment-panel">
-      <p class="org-appointment-note">Select an active unit and an active personnel record. Appointments are saved securely in the BLOC F database.</p>
-      <label for="appointment-unit">Organizational unit</label>
-      <select id="appointment-unit"><option value="">Loading units…</option></select>
-      <div class="org-current-commander" id="current-commander" aria-live="polite">Select a unit to view its current commander.</div>
-      <label for="appointment-personnel">Appoint personnel</label>
-      <select id="appointment-personnel"><option value="">Loading personnel…</option></select>
-      <button type="button" class="button button-gold" id="appoint-commander">Save commander appointment</button>
-      <p class="org-appointment-message" id="appointment-message" role="status" aria-live="polite"></p>
-    </div>
-  </div></section>
-  <section class="section org-appointments" id="leadership-appointments" hidden><div class="container">
-    <div class="section-heading"><div><p class="section-kicker">03 / LEADERSHIP ADMINISTRATION</p><h2>Leadership & staff <em>appointments</em></h2></div><p class="heading-aside">Chief of Staff authority to appoint and replace senior officers and staff across BLOC F.</p></div>
-    <div class="org-appointment-panel">
-      <p class="org-appointment-note">Appointments are recorded separately from military rank and personnel records. Choose a position, an active personnel record, and optionally an organizational unit.</p>
-      <label for="leadership-position">Position</label>
-      <select id="leadership-position">
-        <option value="VICE_CHIEF_OF_STAFF|Vice Chief of Staff">Vice Chief of Staff</option>
-        <option value="HIGH_COMMAND_MEMBER|High Command Member">High Command Member</option>
-        <option value="COMMANDER|Commander">Commander</option>
-        <option value="DEPUTY_COMMANDER|Deputy Commander">Deputy Commander</option>
-        <option value="DIVISION_COMMANDER|Division Commander">Division Commander</option>
-        <option value="BATTALION_COMMANDER|Battalion Commander">Battalion Commander</option>
-        <option value="STAFF_OFFICER|Staff Officer">Staff Officer</option>
-        <option value="CUSTOM_POSITION|Custom Position">Custom Position</option>
-      </select>
-      <div id="custom-position-wrap" hidden><label for="custom-position-title">Custom position title</label><input id="custom-position-title" type="text" maxlength="100" placeholder="Enter position title"></div>
-      <label for="leadership-unit">Organizational unit (optional for headquarters-wide offices)</label>
-      <select id="leadership-unit"><option value="">Headquarters-wide / no specific unit</option></select>
-      <label for="leadership-personnel">Appoint personnel</label>
-      <select id="leadership-personnel"><option value="">Loading personnel…</option></select>
-      <label for="leadership-notes">Appointment notes (optional)</label>
-      <textarea id="leadership-notes" rows="3" maxlength="1000" placeholder="Appointment details"></textarea>
-      <button type="button" class="button button-gold" id="save-leadership-appointment">Save leadership appointment</button>
-      <p class="org-appointment-message" id="leadership-appointment-message" role="status" aria-live="polite"></p>
-      <div class="org-appointment-list-wrap"><h3>Current active appointments</h3><div id="leadership-appointment-list" aria-live="polite">Loading appointments…</div></div>
-    </div>
-  </div></section>
-  <section class="section org-functions"><div class="container"><div class="section-heading"><div><p class="section-kicker">04 / ORGANIZATIONAL FUNCTIONS</p><h2>Roles & <em>responsibilities</em></h2></div></div>
-    <div class="role-grid">
-      <article class="role-card"><span>01</span><h3>Chief of Staff</h3><p>Provides senior direction, approves organizational policy and oversees the overall administration of the organization.</p></article>
-      <article class="role-card"><span>02</span><h3>Vice Chief of Staff</h3><p>Supports the Chief of Staff, coordinates delegated responsibilities and maintains continuity when required.</p></article>
-      <article class="role-card"><span>03</span><h3>High Command</h3><p>Provides senior-level coordination, reviews organizational performance and supports command-wide decisions.</p></article>
-      <article class="role-card"><span>04</span><h3>Command</h3><p>Leads assigned units, maintains unit administration and communicates approved direction to subordinate teams.</p></article>
-      <article class="role-card"><span>05</span><h3>Staff</h3><p>Provides administrative, personnel, communications and planning support to authorized leadership.</p></article>
-      <article class="role-card"><span>06</span><h3>Personnel</h3><p>Organization members with individual service records, assigned roles and documented career progression.</p></article>
-    </div>
-  </div></section>
-  <section class="contact-band"><div class="container contact-band-inner"><div><p class="section-kicker">ORGANIZATION DIRECTORY</p><h2>Meet the <em>leadership</em></h2><p>View senior office descriptions and appointment status.</p></div><a class="button button-light" href="leadership.html">Leadership directory <span>→</span></a></div></section>
 </main>
 <footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="index.html"><img src="assets/bloc-f-crest.svg" alt="" class="brand-crest"><span class="brand-copy"><strong>BLOC F</strong><small>MILITARY ORGANIZATION</small></span></a><p>Duty. Honour. Service.</p><div class="footer-links"><a href="index.html">Home</a><a href="leadership.html">Leadership</a><a href="index.html#news">News</a><a href="index.html#contact">Contact</a></div></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> BLOC F Military Organization</span><span>Bloc F Nation · Fictional organization</span></div></footer>
 </body></html>

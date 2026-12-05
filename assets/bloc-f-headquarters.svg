@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 480" role="img" aria-labelledby="title desc">
+<title id="title">BLOC F Headquarters Eagle Insignia</title>
+<desc id="desc">A gold heraldic eagle above a navy shield bearing the letters B F, framed by gold laurel branches and a pentagonal black and gold border.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".35" stop-color="#e2bd55"/><stop offset=".7" stop-color="#a87822"/><stop offset="1" stop-color="#f6dc8d"/></linearGradient>
+ <linearGradient id="navy" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#172c4b"/><stop offset="1" stop-color="#070b13"/></linearGradient>
+</defs>
+<path d="M210 8 400 118 365 390 210 468 55 390 20 118Z" fill="#07090d" stroke="url(#gold)" stroke-width="13"/>
+<path d="M210 27 380 128 348 375 210 445 72 375 40 128Z" fill="url(#navy)" stroke="#e5c46b" stroke-width="3"/>
+<!-- laurel branches -->
+<g fill="url(#gold)" stroke="#6d4a16" stroke-width="2">
+ <path d="M91 357Q45 274 91 180Q65 270 111 344Z"/><path d="M329 357Q375 274 329 180Q355 270 309 344Z"/>
+ <ellipse cx="76" cy="300" rx="11" ry="25" transform="rotate(-42 76 300)"/><ellipse cx="72" cy="258" rx="10" ry="23" transform="rotate(-28 72 258)"/><ellipse cx="79" cy="216" rx="9" ry="21" transform="rotate(-18 79 216)"/>
+ <ellipse cx="344" cy="300" rx="11" ry="25" transform="rotate(42 344 300)"/><ellipse cx="348" cy="258" rx="10" ry="23" transform="rotate(28 348 258)"/><ellipse cx="341" cy="216" rx="9" ry="21" transform="rotate(18 341 216)"/>
+</g>
+<!-- spread-wing eagle -->
+<path d="M210 115Q183 91 155 102Q121 112 86 91Q104 132 143 145Q112 151 80 137Q112 180 165 169Q183 163 197 150L210 166L223 150Q237 163 255 169Q308 180 340 137Q308 151 277 145Q316 132 334 91Q299 112 265 102Q237 91 210 115Z" fill="url(#gold)" stroke="#6d4a16" stroke-width="4"/>
+<g fill="#9b6d25" opacity=".85"><path d="M93 106Q126 130 163 135L145 143Q115 136 93 106Z"/><path d="M327 106Q294 130 257 135L275 143Q305 136 327 106Z"/><path d="M112 151Q145 163 177 151L166 164Q139 174 112 151Z"/><path d="M308 151Q275 163 243 151L254 164Q281 174 308 151Z"/></g>
+<!-- eagle head and body -->
+<path d="M210 104Q190 117 194 151Q197 171 210 183Q223 171 226 151Q230 117 210 104Z" fill="#f0d58b" stroke="#6d4a16" stroke-width="3"/>
+<path d="M210 112Q229 100 244 110L226 124L238 132L218 137Z" fill="url(#gold)" stroke="#6d4a16" stroke-width="2"/>
+<circle cx="218" cy="119" r="3.5" fill="#111"/>
+<path d="M210 177Q181 206 190 238L210 258L230 238Q239 206 210 177Z" fill="url(#gold)" stroke="#6d4a16" stroke-width="3"/>
+<!-- central BLOC F shield -->
+<path d="M143 224L210 205L277 224L268 315Q250 348 210 368Q170 348 152 315Z" fill="#080b12" stroke="url(#gold)" stroke-width="8"/>
+<path d="M157 235L210 220L263 235L256 308Q241 332 210 348Q179 332 164 308Z" fill="url(#navy)" stroke="#d8b75c" stroke-width="2"/>
+<text x="210" y="294" fill="#f4d77e" font-family="Georgia,serif" font-size="62" font-weight="bold" text-anchor="middle" letter-spacing="-5">BF</text>
+<path d="M170 312H250" stroke="#c49b42" stroke-width="3"/>
+<path d="M210 367L198 393L210 386L222 393Z" fill="url(#gold)" stroke="#6d4a16" stroke-width="2"/>
+<path d="M120 405Q210 428 300 405" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<text x="210" y="424" fill="#f3d98e" font-family="Georgia,serif" font-size="18" font-weight="bold" letter-spacing="3" text-anchor="middle">BLOC F</text>
+</svg>

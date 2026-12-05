@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Service Profile | BLOC F</title><link rel="icon" href="assets/bloc-f-headquarters.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/bureau.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-config.js"></script><script src="js/supabase-client.js"></script><script src="js/auth.js" defer></script><script src="js/profile.js" defer></script>
+</head><body class="portal-page"><div class="portal-topbar"><div class="container portal-topbar-inner"><span>BLOC F NATION / PERSONNEL PROFILE</span><span>AUTHORIZED ACCESS</span></div></div>
+<header class="portal-header"><div class="container portal-header-inner"><a class="brand" href="index.html"><img src="assets/bloc-f-headquarters.svg" class="brand-crest" alt=""><span class="brand-copy"><strong>BLOC F</strong><small>SERVICE PROFILE</small></span></a><div class="portal-user"><strong id="current-user">Loading…</strong><a class="button button-outline" href="bureau.html" id="bureau-link" hidden>Bureau</a><button data-logout class="logout-button">Sign out ↗</button></div></div></header>
+<main class="container bureau-main"><div class="bureau-hero"><div><p class="section-kicker">PERSONNEL / OFFICIAL RECORD</p><h1>My service <em>profile</em></h1><p>Your current service identity, assignment and decorations.</p></div><img src="assets/bloc-f-headquarters.svg" alt=""></div>
+<div id="profile-status" class="form-message info">Loading your profile…</div>
+<section class="profile-card"><div class="profile-crest"><img src="assets/bloc-f-headquarters.svg" alt="BLOC F crest"></div><div><span class="section-kicker">SERVICE MEMBER</span><h2 id="profile-name">—</h2><p id="profile-rank">Rank not assigned</p><p id="profile-number">Service number not assigned</p><p id="profile-position">Position not assigned</p><p id="profile-assignment">Organizational assignment not assigned</p></div></section>
+<section class="bureau-section"><div class="bureau-heading"><div><span class="section-kicker">DECORATIONS</span><h2>My medals</h2></div></div><div id="profile-medals" class="medal-grid"><p>No medals loaded.</p></div></section>
+</main></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The official BLOC F Headquarters command hierarchy.">
+  <meta name="theme-color" content="#10243a">
+  <title>Headquarters of Bloc F | BLOC F Military Organization</title>
+  <link rel="icon" href="assets/bloc-f-headquarters.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/organization.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script><script src="js/supabase-client.js"></script>
+  <script src="js/main.js" defer></script><script src="js/organization.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="topbar"><div class="container topbar-inner"><span><span class="status-dot"></span> BLOC F NATION</span><span class="topbar-note">Fictional organization · Official information portal</span></div></div>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="index.html"><img src="assets/bloc-f-headquarters.svg" alt="" class="brand-crest"><span class="brand-copy"><strong>BLOC F</strong><small>MILITARY ORGANIZATION</small></span></a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+  <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="leadership.html">Leadership</a><a class="active" href="organization.html">Organization</a><a href="index.html#news">News</a><a href="index.html#contact">Contact</a><a class="nav-login" href="login.html">Personnel Login <span>↗</span></a>
+  </nav>
+</div></header>
+<main id="main-content">
+  <section class="inner-hero"><div class="container"><p class="section-kicker">BLOC F NATION / COMMAND DIRECTORY</p><h1>Headquarters of <em>Bloc F</em></h1><p>Discipline, Honor, Readiness to Fight</p><div class="breadcrumb"><a href="index.html">Home</a><span>/</span> Organization</div></div></section>
+  <section class="section org-page-section"><div class="container">
+    <div class="section-heading"><div><p class="section-kicker">01 / COMMAND HIERARCHY</p><h2>Headquarters of <em>Bloc F</em></h2></div><p class="heading-aside">Select Headquarters to view the two active divisions, their battalions, and current commanders.</p></div>
+    <div id="organization-status" class="org-status" role="status" aria-live="polite">Connecting to the BLOC F command directory…</div>
+    <section class="org-hq-card" aria-labelledby="hq-title">
+      <button class="org-hq-toggle" id="hq-toggle" type="button" aria-expanded="false" aria-controls="organization-tree">
+        <span class="org-hq-identity">
+          <img src="assets/bloc-f-headquarters.svg" alt="BLOC F Headquarters eagle insignia" class="org-hq-crest">
+          <span><span class="org-eyebrow">BLOC F NATION</span><strong id="hq-title">BLOC F HEADQUARTERS</strong><span class="org-subtitle">Discipline, Honor, Readiness to Fight</span><span class="org-hq-logo-caption">OFFICIAL BLOC F HEADQUARTERS INSIGNIA</span></span>
+        </span>
+        <span class="org-hq-command"><span class="org-command-label">COMMANDED BY CHIEF OF STAFF</span><strong id="chief-of-staff-name">Adem Chebbi</strong><span id="chief-of-staff-rank">Headquarters Commander</span><span class="org-hq-open-label" id="hq-open-label">SELECT HEADQUARTERS TO VIEW ACTIVE DIVISIONS ↓</span></span>
+      </button>
+      <div id="chief-of-staff-warning" class="org-warning" hidden></div>
+    </section>
+    <div class="org-children-heading"><span>HEADQUARTERS FORMATIONS</span><span>SELECT A UNIT TO EXPAND</span></div>
+    <div id="organization-tree" class="organization-tree" aria-live="polite" hidden><p class="org-loading">Loading active divisions…</p></div>
+    <p class="org-disclaimer">This is a fictional organizational directory. It does not represent real-world military command authority.</p>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="index.html"><img src="assets/bloc-f-headquarters.svg" alt="" class="brand-crest"><span class="brand-copy"><strong>BLOC F</strong><small>MILITARY ORGANIZATION</small></span></a><p>Discipline. Honor. Readiness to Fight.</p><div class="footer-links"><a href="index.html">Home</a><a href="leadership.html">Leadership</a><a href="index.html#news">News</a><a href="index.html#contact">Contact</a></div></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> BLOC F Military Organization</span><span>Bloc F Nation · Fictional organization</span></div></footer>
+</body></html>

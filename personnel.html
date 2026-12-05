@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a"><title>Personnel Management | BLOC F</title>
+  <link rel="icon" href="assets/bloc-f-headquarters.svg" type="image/svg+xml"><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/personnel.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script><script src="js/supabase-client.js"></script>
+  <script src="js/auth.js" defer></script><script src="js/personnel.js" defer></script>
+</head>
+<body class="portal-page">
+  <div class="portal-topbar"><div class="container portal-topbar-inner"><span><span class="status-dot"></span> BLOC F NATION / PERSONNEL SYSTEM</span><span>AUTHORIZED ACCESS ONLY</span></div></div>
+  <header class="portal-header"><div class="container portal-header-inner">
+    <a class="brand" href="index.html"><img src="assets/bloc-f-headquarters.svg" alt="" class="brand-crest"><span class="brand-copy"><strong>BLOC F</strong><small>PERSONNEL MANAGEMENT</small></span></a>
+    <div class="portal-user"><div><strong id="current-user">Loading account…</strong><small id="current-role">AUTHENTICATING</small></div><a class="button button-outline" href="profile.html">My profile</a><a class="button button-outline" href="bureau.html">Chief of Staff Bureau</a><button data-logout class="logout-button">Sign out ↗</button></div>
+  </div></header>
+  <main class="container portal-main">
+    <div class="portal-title-row"><div><p class="section-kicker">ADMINISTRATION / PERSONNEL</p><h1>Personnel <em>directory</em></h1><p>Manage service records, assignments and promotion history.</p></div><button id="add-personnel-button" class="button button-gold" hidden>+ Add personnel</button></div>
+    <div id="personnel-message" class="form-message info" role="status">Checking your access…</div>
+    <section class="stat-grid" aria-label="Personnel statistics">
+      <article class="stat-card"><span>TOTAL RECORDS</span><strong id="total-personnel">—</strong><small>Personnel in directory</small></article>
+      <article class="stat-card"><span>ACTIVE PERSONNEL</span><strong id="active-personnel">—</strong><small>Currently active</small></article>
+      <article class="stat-card"><span>UNITS REPRESENTED</span><strong id="unit-count">—</strong><small>Units with records</small></article>
+    </section>
+    <section class="directory-panel">
+      <div class="directory-heading"><div><span class="section-kicker">SERVICE RECORDS</span><h2>Personnel register</h2></div><div class="search-wrap"><span>⌕</span><input id="personnel-search" type="search" placeholder="Search name, service no., rank or unit…" aria-label="Search personnel"></div></div>
+      <div class="table-scroll"><table class="personnel-table"><thead><tr><th>PERSONNEL / SERVICE NO.</th><th>RANK</th><th>UNIT</th><th>POSITION</th><th>STATUS</th><th>ENLISTMENT</th><th>ACTIONS</th></tr></thead><tbody id="personnel-rows"><tr><td colspan="7" class="empty-state">Loading records…</td></tr></tbody></table></div>
+      <div class="table-note">Access to records is controlled by your assigned BLOC F role and database permissions.</div>
+    </section>
+    <div class="portal-back"><a href="index.html">← Return to public website</a><span>Personnel data is restricted and must not be shared publicly.</span></div>
+  </main>
+
+  <dialog id="personnel-dialog" class="admin-dialog">
+    <form id="personnel-form" method="dialog">
+      <div class="dialog-heading"><div><span class="section-kicker">PERSONNEL RECORD</span><h2 id="personnel-dialog-title">Add personnel record</h2></div><button type="button" class="dialog-x" data-close-dialog aria-label="Close">×</button></div>
+      <div class="dialog-grid">
+        <div class="field"><label>Service number *</label><input name="service_number" required maxlength="32" placeholder="BF-0001"></div>
+        <div class="field"><label>Full name *</label><input name="full_name" required maxlength="120" placeholder="Full legal or display name"></div>
+        <div class="field field-wide"><label>Rank *</label><select name="rank_code" required></select></div>
+        <div class="field"><label>Unit *</label><select name="unit" required></select></div>
+        <div class="field"><label>Position / appointment</label><input name="position" maxlength="120" placeholder="e.g. Staff Officer"></div>
+        <div class="field"><label>Service status</label><select name="service_status"></select></div>
+        <div class="field"><label>Enlistment date</label><input name="enlistment_date" type="date"></div>
+      </div>
+      <p class="dialog-note">Do not enter real-world classified, operational, or highly sensitive personal information. This portal is intended for your fictional organization.</p>
+      <div class="dialog-actions"><button type="button" class="button-cancel" data-close-dialog>Cancel</button><button class="button button-gold" type="submit">Save record</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="promotion-dialog" class="admin-dialog">
+    <form method="dialog">
+      <div class="dialog-heading"><div><span class="section-kicker">CAREER MANAGEMENT</span><h2>Record promotion</h2></div><button type="button" class="dialog-x" data-close-dialog aria-label="Close">×</button></div>
+      <p class="promotion-target">Personnel: <strong id="promotion-person-name"></strong></p>
+      <input type="hidden" name="personnel_id">
+      <div class="dialog-grid">
+        <div class="field field-wide"><label>New rank *</label><select name="new_rank_code" required></select></div>
+        <div class="field"><label>Effective date *</label><input name="effective_date" type="date" required></div>
+        <div class="field field-wide"><label>Administrative note</label><textarea name="notes" rows="3" maxlength="500" placeholder="Optional non-sensitive note"></textarea></div>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button-cancel" data-close-dialog>Cancel</button><button class="button button-gold" type="submit">Confirm promotion</button></div>
+    </form>
+  </dialog>
+</body></html>

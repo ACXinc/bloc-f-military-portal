@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chief of Staff Bureau | BLOC F</title>
+<link rel="icon" href="assets/bloc-f-headquarters.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/bureau.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script><script src="js/supabase-client.js"></script>
+<script src="js/auth.js" defer></script><script src="js/bureau.js" defer></script>
+</head>
+<body class="portal-page bureau-page">
+<div class="portal-topbar"><div class="container portal-topbar-inner"><span><span class="status-dot"></span> BLOC F NATION / HEADQUARTERS BUREAU</span><span>RESTRICTED ADMINISTRATION</span></div></div>
+<header class="portal-header"><div class="container portal-header-inner">
+<a class="brand" href="index.html"><img src="assets/bloc-f-headquarters.svg" class="brand-crest" alt=""><span class="brand-copy"><strong>BLOC F</strong><small>CHIEF OF STAFF BUREAU</small></span></a>
+<div class="portal-user"><div><strong id="current-user">Loading account…</strong><small id="current-role">AUTHENTICATING</small></div><a class="button button-outline" href="profile.html">My profile</a><button data-logout class="logout-button">Sign out ↗</button></div>
+</div></header>
+<main class="container bureau-main">
+<div class="bureau-hero"><div><p class="section-kicker">HEADQUARTERS / CENTRAL ADMINISTRATION</p><h1>Chief of Staff <em>Bureau</em></h1><p>Recruitment, assignments, promotions, discharge, command appointments and personnel strength.</p></div><img src="assets/bloc-f-headquarters.svg" alt="BLOC F crest"></div>
+<div id="bureau-status" class="form-message info" role="status">Verifying Chief of Staff access…</div>
+<nav class="bureau-nav"><a href="#recruitment">Recruitment</a><a href="#assignments">Battalion assignment</a><a href="#commanders">Commanders</a><a href="#staff-appointments">Staff appointments</a><a href="#promotions">Promotions</a><a href="#medals">Medals</a><a href="#discharge">Discharge</a><a href="#rosters">Member rosters</a></nav>
+<section class="bureau-section" id="recruitment"><div class="bureau-heading"><div><span class="section-kicker">01 / PERSONNEL INTAKE</span><h2>Recruit a new member</h2><p>Every recruit enters service at Private (E-1) and must receive a Headquarters, Division and Battalion assignment.</p></div></div>
+<form id="recruit-form" class="bureau-form">
+<label>Member ID / Service number<input name="service_number" required placeholder="BF-0002"></label>
+<label>Full name<input name="full_name" required placeholder="Full name"></label>
+<label>Headquarters<select name="headquarters_unit_id" id="recruit-hq" required></select></label>
+<label>Division<select name="division_unit_id" id="recruit-division" required disabled><option value="">Select Headquarters first</option></select></label>
+<label>Battalion<select name="battalion_unit_id" id="recruit-battalion" required disabled><option value="">Select Division first</option></select></label>
+<label>Enlistment date<input type="date" name="enlistment_date"></label>
+<div class="bureau-fixed-rank"><span>INITIAL RANK</span><strong>Private · E-1</strong><small>Assigned automatically at recruitment</small></div>
+<button class="button button-gold" type="submit">Register new member</button>
+</form></section>
+<section class="bureau-section" id="assignments"><div class="bureau-heading"><div><span class="section-kicker">02 / ORGANIZATIONAL ASSIGNMENT</span><h2>Assign a battalion</h2><p>Each member is assigned to Bloc F Headquarters, one active division, and one battalion belonging to that division.</p></div></div>
+<form id="assignment-form" class="bureau-form">
+<label>Member<select name="personnel_id" class="personnel-select" required></select></label>
+<label>Headquarters<select name="headquarters_unit_id" id="assign-hq" required></select></label>
+<label>Division<select name="division_unit_id" id="assign-division" required disabled><option value="">Select Headquarters first</option></select></label>
+<label>Battalion<select name="battalion_unit_id" id="assign-battalion" required disabled><option value="">Select Division first</option></select></label>
+<button class="button button-gold" type="submit">Save member assignment</button>
+</form></section>
+<section class="bureau-section" id="commanders"><div class="bureau-heading"><div><span class="section-kicker">03 / COMMAND APPOINTMENTS</span><h2>Assign formation commanders</h2><p>Appoint or replace the commander of an active division or battalion. Unassigned formations display “Waiting for Assignment”.</p></div></div>
+<form id="commander-form" class="bureau-form">
+<label>Division / Battalion<select name="unit_id" id="commander-unit" required></select></label>
+<label>Commander<select name="personnel_id" class="personnel-select" required></select></label>
+<button class="button button-gold" type="submit">Appoint commander</button>
+</form>
+<div class="table-scroll"><table class="personnel-table"><thead><tr><th>FORMATION</th><th>LEVEL</th><th>CURRENT COMMANDER</th></tr></thead><tbody id="commander-rows"><tr><td colspan="3">Loading command appointments…</td></tr></tbody></table></div>
+</section>
+<section class="bureau-section" id="staff-appointments"><div class="bureau-heading"><div><span class="section-kicker">04 / HEADQUARTERS LEADERSHIP</span><h2>Headquarters staff appointments</h2><p>Appoint the Vice Chief of Staff and other Headquarters offices. These appointments remain visible in the current command roster.</p></div></div>
+<form id="leadership-form" class="bureau-form">
+<label>Position title<input name="position_title" required placeholder="e.g. Vice Chief of Staff"></label>
+<label>Position code<input name="position_code" required placeholder="e.g. VICE_CHIEF_OF_STAFF"></label>
+<label>Member<select name="personnel_id" class="personnel-select" required></select></label>
+<label>Formation<select name="unit_id" id="staff-unit"><option value="">Headquarters-wide</option></select></label>
+<label class="wide">Appointment notes<textarea name="appointment_notes" rows="2"></textarea></label>
+<button class="button button-gold" type="submit">Save staff appointment</button>
+</form>
+<div class="table-scroll"><table class="personnel-table"><thead><tr><th>POSITION</th><th>MEMBER</th><th>FORMATION</th><th>STATUS</th></tr></thead><tbody id="appointment-rows"><tr><td colspan="4">Loading appointments…</td></tr></tbody></table></div>
+</section>
+<section class="bureau-section" id="promotions"><div class="bureau-heading"><div><span class="section-kicker">05 / CAREER PROGRESSION</span><h2>Promote a member</h2><p>Select a member and their new rank. Promotions are recorded in the service history.</p></div></div>
+<form id="promotion-form" class="bureau-form">
+<label>Member<select name="personnel_id" class="personnel-select" required></select></label>
+<label>New rank<select name="new_rank_code" id="promotion-rank" required></select></label>
+<label>Effective date<input type="date" name="effective_date" required></label>
+<label>Administrative note<textarea name="notes" rows="2" maxlength="500"></textarea></label>
+<button class="button button-gold" type="submit">Record promotion</button>
+</form></section>
+<section class="bureau-section" id="medals"><div class="bureau-heading"><div><span class="section-kicker">06 / DECORATIONS</span><h2>Medal awards</h2><p>Preserved from the previous Bureau: award one of the ten established BLOC F medals to a member.</p></div></div>
+<form id="medal-form" class="bureau-form">
+<label>Recipient<select name="personnel_id" class="personnel-select" required></select></label>
+<label>Medal<select name="medal_name" required><option>Misconduct Medal</option><option>Loyality Medal</option><option>Officer Medal</option><option>General Medal</option><option>Honor Medal</option><option>Leadership Medal</option><option>Sun Medal</option><option>Valuabliy Medal</option><option>War Medal</option><option>Chaos Medal</option></select></label>
+<label class="wide">Reason<textarea name="award_reason" rows="3" maxlength="1000" placeholder="Reason for this award"></textarea></label>
+<button class="button button-gold" type="submit">Award medal</button>
+</form></section>
+<section class="bureau-section" id="discharge"><div class="bureau-heading"><div><span class="section-kicker">07 / SERVICE STATUS</span><h2>Discharge / remove from service</h2><p>Discharge preserves the member’s record and history while removing them from active rosters.</p></div></div>
+<form id="discharge-form" class="bureau-form">
+<label>Member<select name="personnel_id" id="discharge-person" class="personnel-select" required></select></label>
+<label>Discharge reason<input name="reason" maxlength="500" placeholder="Optional administrative reason"></label>
+<button class="button button-danger" type="submit">Discharge selected member</button>
+</form></section>
+<section class="bureau-section" id="rosters"><div class="bureau-heading"><div><span class="section-kicker">08 / FORCE STRENGTH & ROSTERS</span><h2>Current Bloc F personnel</h2><p>Active members are sorted from the most senior rank to the most junior rank.</p></div></div>
+<div class="roster-group"><h3>Headquarters members</h3><p class="roster-note">Chief of Staff, Vice Chief of Staff, and Joint Chiefs of Staff (General of the Army / O-9 and above).</p><div class="table-scroll"><table class="personnel-table"><thead><tr><th>MEMBER</th><th>RANK</th><th>HEADQUARTERS ROLE</th><th>DIVISION</th><th>BATTALION</th></tr></thead><tbody id="hq-roster"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></div>
+<div class="roster-group"><h3>Division rosters</h3><div id="division-rosters"><p>Loading division rosters…</p></div></div>
+<div class="roster-group"><h3>Battalion rosters</h3><div id="battalion-rosters"><p>Loading battalion rosters…</p></div></div>
+<div class="roster-group"><h3>Full Headquarters personnel roster</h3><div class="table-scroll"><table class="personnel-table"><thead><tr><th>MEMBER ID</th><th>FULL NAME</th><th>RANK</th><th>DIVISION</th><th>BATTALION</th><th>STATUS</th></tr></thead><tbody id="all-roster"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></div>
+</section>
+<p class="bureau-footnote">All administrative actions are restricted to the Chief of Staff and validated by Supabase. This portal is for a fictional organization; do not store real-world classified or sensitive operational information.</p>
+</main></body></html>
